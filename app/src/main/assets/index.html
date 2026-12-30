@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a2b"><title>8 Ball Master Guide</title>
+<style>
+:root{--navy:#101a2b;--red:#ef4050;--blue:#9edcff;--ink:#17263c;--paper:#f4f9ff;--muted:#65758b}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);font-family:Arial,sans-serif;color:#fff}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#ef4050,#b92342 52%,#9edcff);color:#101a2b}
+.brand{display:flex;align-items:center;gap:13px}.ball{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#596273,#05070c 62%);display:grid;place-items:center;box-shadow:0 5px 12px #0006;border:3px solid #fff}.ball span{background:#fff;color:#111;border-radius:50%;font-weight:900;font-size:21px;width:28px;height:28px;display:grid;place-items:center}
+h1{font-size:21px;margin:0;font-weight:900;letter-spacing:.4px}header p{margin:5px 0 0;font-size:11px;font-weight:bold;letter-spacing:1.5px}
+main{padding:16px;max-width:720px;margin:auto}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.tab{border:0;border-radius:12px;padding:11px 4px;background:#24334a;color:#dcecff;font-weight:bold;font-size:11px}.tab.active{background:var(--red);color:white}
+.panel{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 8px 25px #0003}.panel h2{margin:0 0 6px;font-size:19px}.sub{font-size:12px;color:var(--muted);margin:0 0 15px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:bold;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cad8e8;border-radius:10px;background:white;font-size:15px;color:var(--ink)}
+button.primary{background:var(--red);color:#fff;border:0;border-radius:11px;padding:13px 16px;font-weight:bold;width:100%;margin-top:14px;font-size:14px}
+.result{margin-top:13px;background:#e2f4ff;border-left:4px solid #38a6df;padding:12px;border-radius:9px;font-size:13px;line-height:1.5;min-height:42px}
+.table{height:190px;border-radius:18px;background:radial-gradient(ellipse,#18895f,#07543e);border:9px solid #6d3f25;position:relative;margin:14px 0;box-shadow:inset 0 0 0 2px #b98a52}
+.pocket{position:absolute;width:17px;height:17px;background:#07120e;border-radius:50%}.p1{top:-5px;left:-5px}.p2{top:-5px;right:-5px}.p3{bottom:-5px;left:-5px}.p4{bottom:-5px;right:-5px}
+.balldot{position:absolute;width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d7d7d7 50%,#888);box-shadow:1px 3px 4px #0018}.eight{background:radial-gradient(circle at 30% 25%,#555,#050505 65%);left:65%;top:43%}.cue{left:23%;top:43%}.target{left:48%;top:43%;background:radial-gradient(circle at 30% 25%,#fff5a8,#e7b82e 60%,#916a00)}
+.line{position:absolute;left:24%;top:49%;width:43%;height:2px;background:#fff;transform-origin:left;box-shadow:0 0 5px #fff}
+.small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.hidden{display:none}footer{text-align:center;color:#9db3ca;font-size:10px;padding:18px}
+</style></head>
+<body>
+<header><div class="brand"><div class="ball"><span>8</span></div><div><h1>8 BALL MASTER GUIDE</h1><p>LEARN THE ANGLES. CONTROL THE TABLE.</p></div></div></header>
+<main>
+<div class="tabs"><button class="tab active" data-tab="shot">Shot Guide</button><button class="tab" data-tab="bank">Bank Shot</button><button class="tab" data-tab="spin">Spin Guide</button><button class="tab" data-tab="practice">Practice</button></div>
+<section id="shot" class="panel"><h2>Angle & Shot Calculator</h2><p class="sub">Estimate a basic cut-shot angle for practice. This is a learning estimate, not a guarantee of a successful shot.</p>
+<label>Cut angle (degrees)</label><input id="angle" type="number" min="0" max="75" value="30">
+<label>Shot distance (table units)</label><input id="distance" type="number" min="1" max="100" value="40">
+<button class="primary" onclick="calcShot()">Calculate shot</button><div class="result" id="shotResult">Enter your values and calculate a practice estimate.</div></section>
+<section id="bank" class="panel hidden"><h2>Cushion / Bank Shot Guide</h2><p class="sub">A simplified mirror-angle exercise for an ideal table.</p>
+<label>Incoming angle from cushion normal (degrees)</label><input id="bankAngle" type="number" min="0" max="80" value="35">
+<label>Number of cushion rebounds</label><select id="rebounds"><option value="1">1 cushion</option><option value="2">2 cushions</option></select>
+<button class="primary" onclick="calcBank()">Estimate rebound</button><div class="result" id="bankResult">Ideal reflection: incoming angle equals outgoing angle. Real tables vary.</div></section>
+<section id="spin" class="panel hidden"><h2>Cue Ball Spin Guide</h2><p class="sub">Learn basic cue-ball contact effects. Real movement depends on speed, cloth, cue elevation and collision.</p>
+<label>Contact point</label><select id="spinType"><option value="top">Top — Follow</option><option value="bottom">Bottom — Draw</option><option value="left">Left — Side spin</option><option value="right">Right — Side spin</option><option value="center">Center — Minimal spin</option></select>
+<button class="primary" onclick="calcSpin()">Show spin lesson</button><div class="result" id="spinResult">Select a contact point to see its training lesson.</div></section>
+<section id="practice" class="panel hidden"><h2>Practice Table</h2><p class="sub">A visual practice layout to understand cue-ball and target-ball relationships.</p>
+<div class="table"><i class="pocket p1"></i><i class="pocket p2"></i><i class="pocket p3"></i><i class="pocket p4"></i><i class="line"></i><i class="balldot cue"></i><i class="balldot target"></i><i class="balldot eight"></i></div>
+<div class="result">White = cue ball · Gold = target ball · Black = 8 ball. Practice illustration only.</div></section>
+<p class="small">Training tool only. It does not connect to, control, read, or modify 8 Ball Pool or any game account.</p></main>
+<footer>8 BALL MASTER GUIDE · VERSION 1.0</footer>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')}));
+function val(id,min,max){let v=Number(document.getElementById(id).value);return Math.max(min,Math.min(max,Number.isFinite(v)?v:min))}
+function calcShot(){let a=val('angle',0,75),d=val('distance',1,100);document.getElementById('shotResult').textContent=`Cut angle: ${a.toFixed(1)}°. Approximate object-ball direction: ${(90-a).toFixed(1)}° relative to the line of centers. Practice distance: ${d} units. Thin cuts require more precise contact.`}
+function calcBank(){let a=val('bankAngle',0,80),n=Number(document.getElementById('rebounds').value);document.getElementById('bankResult').textContent=`Ideal reflection angle: ${a.toFixed(1)}° on each cushion. Rebounds: ${n}. Real rebound changes with speed, spin, cushion condition and contact point.`}
+function calcSpin(){let v=document.getElementById('spinType').value;let t={top:'Top contact: promotes follow after the cue ball strikes the object ball.',bottom:'Bottom contact: can create draw/backspin, pulling the cue ball back after impact.',left:'Left contact: applies left side spin and can alter cushion rebound.',right:'Right contact: applies right side spin and can alter cushion rebound.',center:'Center contact: creates stun or natural roll depending on speed and cloth.'};document.getElementById('spinResult').textContent=t[v]}
+</script></body></html>
